@@ -1,3 +1,16 @@
 node_modules/
-.cache/
+**/node_modules/
+
+.env
+.env.*
+!.env.example
+
+build/
 dist/
+coverage/
+
+*.log
+
+.vscode/
+.idea/
+.DS_Store

@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
+require('dotenv').config();
 
 const app = express();
 
@@ -9,11 +10,11 @@ app.use(express.json());
 
 // Configuro conexioon
 const pool = new Pool({
-  user: 'postgres',       
-  host: 'localhost',
-  database: 'pokedb',       
-  password: 'postgres',
-  port: 5432,
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: Number(process.env.DB_PORT),
 });
 
 app.get('/cartas', async (req, res) => {
@@ -63,9 +64,12 @@ app.get('/tipos', async (req, res) => {
 });
 
 
-// Servidor (solo se ejecuta si el archivo es el principal)
+const PORT = process.env.PORT || 5000;
+
 if (require.main === module) {
-  app.listen(5000, () => console.log('✅ Servidor corriendo en http://localhost:5000'));
+  app.listen(PORT, () => {
+    console.log(`✅ Servidor corriendo en http://localhost:${PORT}`);
+  });
 }
 
 module.exports = app;
